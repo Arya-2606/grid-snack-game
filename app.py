@@ -3,7 +3,7 @@ import random
 
 app = Flask(__name__)
 
-# Game configuration (matching the original settings)
+# Game configuration (matching original settings)
 CELL_SIZE = 20
 GRID_WIDTH = 30
 GRID_HEIGHT = 20
@@ -65,5 +65,8 @@ def internal_error(error):
     return jsonify({'error': 'Internal server error'}), 500
 
 if __name__ == '__main__':
-    # Run in debug mode for development
+    # Local development
     app.run(debug=True, host='0.0.0.0', port=5000)
+else:
+    # Production configuration
+    app.config['DEBUG'] = False
